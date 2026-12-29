@@ -340,24 +340,24 @@ div[data-slot="base"] li[role="option"] span {
   font-size: 6rem;
   margin-top: -4rem;
   text-shadow:
-    -1px -1px 0 #242b38,
-    1px -1px 0 #242b38,
-    -1px 1px 0 #242b38,
-    1px 1px 0 #242b38;
+    -1px -1px 0 #272e3c,
+    1px -1px 0 #272e3c,
+    -1px 1px 0 #272e3c,
+    1px 1px 0 #272e3c;
   position: relative;
   bottom: -2rem;
 }
 
-@supports((text-stroke: 2px #242b38) or (-webkit-text-stroke: 1px #242b38)) {
+@supports((text-stroke: 2px #272e3c) or (-webkit-text-stroke: 1px #272e3c)) {
   .cm-outline {
     color: transparent;
-    -webkit-text-stroke: 1px #242b38;
+    -webkit-text-stroke: 1px #272e3c;
     text-shadow: none;
   }
 }
 
 .cm-footer-sep {
-  border-top: 1px solid #242b38;
+  border-top: 1px solid #272e3c;
 }
 
 

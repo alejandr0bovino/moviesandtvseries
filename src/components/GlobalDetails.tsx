@@ -28,25 +28,28 @@ export function GlobalDetails({ media, mediaType }: GlobalDetailsProps) {
     : `https://www.themoviedb.org/tv/${media.id}`;
 
   return (
-    <div className='flex flex-col gap-2 p-2'>
+    <div className="flex flex-col gap-2 p-2">
       {media.id && (
-        <div className='flex gap-4 mb-2 h-6 items-center'>
-          <Link href={tmdbUrl} target='_blank'>
+        <div className="flex gap-4 mb-2 h-6 items-center">
+          <Link href={tmdbUrl} target="_blank">
             <Image
-              src="https://www.themoviedb.org/assets/2/v4/logos/v2/blue_short-8e7b30f73a4020692ccca9c88bafe5dcb6f8a62a4c6bc55cd9ba82bb2cd95f6c.svg"
+              src="/tmdb-logo-w.svg"
               alt="TMDB"
-              width={112}
-              height={14}
-              style={{ width: "112px", height: "14px" }}
+              title="TMDB"
+              width={273.42}
+              height={35.52}
               priority
-              // className="saturate-[.40]"
-              className="saturate-[.65]"
+              className="w-[112px] h-auto saturate-[.86]"
             />
           </Link>
 
           {/* Only show IMDB link for movies */}
           {isMovie && movie?.imdb_id && (
-            <Link href={`https://www.imdb.com/title/${movie.imdb_id}`} target="_blank" className="saturate-[.80]">
+            <Link
+              href={`https://www.imdb.com/title/${movie.imdb_id}`}
+              target="_blank"
+              className="saturate-[.80]"
+            >
               <Imdb2Icon />
             </Link>
           )}
@@ -55,47 +58,76 @@ export function GlobalDetails({ media, mediaType }: GlobalDetailsProps) {
 
       {media.homepage && (
         <p className="mb-1">
-          <strong>Homepage</strong> {(() => {
-            const displayText = media.homepage.replace(/^https?:\/\//, '');
+          <strong>Homepage</strong>{" "}
+          {(() => {
+            const displayText = media.homepage.replace(/^https?:\/\//, "");
             const isTruncated = displayText.length > 25;
-            const finalText = isTruncated ? displayText.substring(0, 25) + '...' : displayText;
+            const finalText = isTruncated
+              ? displayText.substring(0, 25) + "..."
+              : displayText;
 
             const link = (
-              <Linkui underline="always" href={`${media.homepage}`} target='_blank'>
+              <Linkui
+                underline="always"
+                href={`${media.homepage}`}
+                target="_blank"
+              >
                 {finalText}
               </Linkui>
             );
 
             return isTruncated ? (
-              <Tooltip content={media.homepage.replace(/^https?:\/\//, '')} color="foreground">
+              <Tooltip
+                content={media.homepage.replace(/^https?:\/\//, "")}
+                color="foreground"
+              >
                 {link}
               </Tooltip>
-            ) : link;
+            ) : (
+              link
+            );
           })()}
         </p>
       )}
 
       <p className="mb-1">
-        <strong>Origin country</strong> {countryCodes[media.origin_country] || media.origin_country}
+        <strong>Origin country</strong>{" "}
+        {countryCodes[media.origin_country] || media.origin_country}
       </p>
 
       <p className="mb-1">
-        <strong>Original language</strong> {languageCodes[media.original_language] || media.original_language}
+        <strong>Original language</strong>{" "}
+        {languageCodes[media.original_language] || media.original_language}
       </p>
 
       <p className="mb-1">
-        <strong>Original title</strong> {originalTitle && originalTitle.length > 25 ? originalTitle.substring(0, 25) + '...' : originalTitle}
+        <strong>Original title</strong>{" "}
+        {originalTitle && originalTitle.length > 25
+          ? originalTitle.substring(0, 25) + "..."
+          : originalTitle}
       </p>
 
       {/* Only show budget and revenue for movies */}
       {isMovie && movie && (
         <>
           <p className="mb-1">
-            <strong>Budget</strong> {movie.budget ? new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(movie.budget) : 'Not available'}
+            <strong>Budget</strong>{" "}
+            {movie.budget
+              ? new Intl.NumberFormat("en-US", {
+                  style: "currency",
+                  currency: "USD",
+                }).format(movie.budget)
+              : "Not available"}
           </p>
 
           <p className="mb-1">
-            <strong>Revenue</strong> {movie.revenue ? new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(movie.revenue) : 'Not available'}
+            <strong>Revenue</strong>{" "}
+            {movie.revenue
+              ? new Intl.NumberFormat("en-US", {
+                  style: "currency",
+                  currency: "USD",
+                }).format(movie.revenue)
+              : "Not available"}
           </p>
         </>
       )}

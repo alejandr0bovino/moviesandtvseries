@@ -16,7 +16,8 @@ const Footer = ({
         <div className="flex flex-col sm:flex-row justify-between items-center space-y-6 sm:space-y-0">
           <div className="text-xl">
             <Link href="/" className="flex gap-2 items-center">
-              <MovieIcon fill="#ffffff" width="25px" height="25px" /> <span className="font-bold tracking-tighter">{brandName}</span>
+              <MovieIcon fill="#ffffff" width="25px" height="25px" />{" "}
+              <span className="font-bold tracking-tighter">{brandName}</span>
             </Link>
           </div>
 
@@ -35,7 +36,6 @@ const Footer = ({
                 href={social.href}
                 target="_blank"
                 rel="noopener noreferrer"
-
               >
                 {social.icon}
               </a>
@@ -46,30 +46,38 @@ const Footer = ({
         <div className="cm-footer-sep mt-7.5 mb-7.5 pt-7.5 flex items-center justify-between">
           <Link href="https://www.themoviedb.org/" target="_blank">
             <Image
-              src="https://www.themoviedb.org/assets/2/v4/logos/v2/blue_short-8e7b30f73a4020692ccca9c88bafe5dcb6f8a62a4c6bc55cd9ba82bb2cd95f6c.svg"
+              src="/tmdb-logo.svg"
               alt="Powered by TMDB"
               title="Powered by TMDB"
-              width={129} height={16}
-              style={{ width: "129px", height: "16px" }}
+              width={190.24}
+              height={81.52}
               priority
-              // className="saturate-[.40]"
-              className="saturate-[.65]"
+              className="w-[72px] h-auto saturate-[.46]"
             />
           </Link>
 
-          <Link href="https://alejandro.uy/" target="_blank" className="flex items-center">
+          <Link
+            href="https://alejandro.uy/"
+            target="_blank"
+            className="flex items-center"
+          >
             <LogoAIcon />
             alejandro.uy
           </Link>
         </div>
 
         <div className="text-right">
-          <p>&copy; {new Date().getFullYear()} {brandName}</p>
+          <p>
+            &copy; {new Date().getFullYear()} {brandName}
+          </p>
         </div>
       </div>
 
       <div className="text-center text-9xl text-gray-300 select-none">
-        <h1 className="cm-outline">MOVIES &<br />TV SERIES</h1>
+        <h1 className="cm-outline">
+          MOVIES &<br />
+          TV SERIES
+        </h1>
       </div>
     </footer>
   );
